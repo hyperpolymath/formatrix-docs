@@ -10,8 +10,8 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d'
         - 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346'
-        - 'actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9'
-        - 'haskell-actions/setup@32491538473d282b03c60123adbd44def9677079'
+        - 'actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf'
+        - 'haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426'
     '.github/workflows/cflite_batch.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
@@ -26,7 +26,7 @@ workflows:
     '.github/workflows/dogfood-gate.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'hyperpolymath/deed-ecosystem@0e02a4880013762e92cf5e3f40952bab8a0be412'
-        - 'hyperpolymath/k9-ecosystem@c3b9270670c837ae26a162416648ef194ad1341b'
+        - 'hyperpolymath/k9-ecosystem@410488f2bc3d8b2539ddf19834b6e1bea9b16ec2'
     '.github/workflows/hypatia-scan.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
@@ -40,9 +40,9 @@ workflows:
         - 'dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31'
         - 'webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555'
     '.github/workflows/pages.yml':
-        - 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262'
-        - 'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e'
-        - 'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa'
+        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+        - 'actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346'
+        - 'actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf'
     '.github/workflows/push-email-notify.yml':
         - 'hyperpolymath/smtp-notify-action@e384daf6167a7a7567642d6a62060106244d2413'
 dependencies:
@@ -51,11 +51,6 @@ dependencies:
         commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         owner_id: 44036562
         repo_id: 215566462
-    'actions/checkout@11d5960a326750d5838078e36cf38b85af677262':
-        ref: 'v4.4.0'
-        commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
-        owner_id: 44036562
-        repo_id: 197814629
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -76,19 +71,14 @@ dependencies:
         commit: 'sha1-368f82528645a54fb793d4d04e342629a3f51346'
         owner_id: 44036562
         repo_id: 438112499
-    'actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e':
-        ref: 'v4.0.5'
-        commit: 'sha1-d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e'
-        owner_id: 44036562
-        repo_id: 438112499
     'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3':
         ref: 'v9.0.0'
         commit: 'sha1-3a2844b7e9c422d3c10d287c895573f7108da1b3'
         owner_id: 44036562
         repo_id: 205262760
-    'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f':
-        ref: 'v7.0.0'
-        commit: 'sha1-bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
+    'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a':
+        ref: 'v7.0.1'
+        commit: 'sha1-043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
         owner_id: 44036562
         repo_id: 192625955
     'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9':
@@ -96,25 +86,13 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'actions/upload-artifact@v4':
-        ref: 'v4'
-        commit: 'sha1-ea165f8d65b6e75b540449e92b4886f43607fa02'
-        owner_id: 44036562
-        repo_id: 192625955
-    'actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa':
-        ref: 'v3.0.1'
-        commit: 'sha1-56afc609e74202658d3ffba0e8f6dda462b719fa'
+    'actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf':
+        ref: 'v5.0.1'
+        commit: 'sha1-184611a949513b20f61dfa428290541c8711cfdf'
         owner_id: 44036562
         repo_id: 496012378
         uses:
-            - 'actions/upload-artifact@v4'
-    'actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9':
-        ref: 'v5.0.0'
-        commit: 'sha1-fc324d3547104276b827a68afc52ff2a11cc49c9'
-        owner_id: 44036562
-        repo_id: 496012378
-        uses:
-            - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
+            - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
     'dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31':
         ref: 'v1'
         commit: 'sha1-d915a31d3cb64096b97269d1c7dd6373c82e7d31'
@@ -135,9 +113,9 @@ dependencies:
         commit: 'sha1-884713a6c30a92e5e8544c39945cd7cb630abcd1'
         owner_id: 1342004
         repo_id: 400046858
-    'haskell-actions/setup@32491538473d282b03c60123adbd44def9677079':
-        ref: 'v2.13.0'
-        commit: 'sha1-32491538473d282b03c60123adbd44def9677079'
+    'haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426':
+        ref: 'v2.13.1'
+        commit: 'sha1-9f3ac506801e8cf9661c4418b85eac599d33e426'
         owner_id: 75048950
         repo_id: 623796603
     'hyperpolymath/deed-ecosystem@0e02a4880013762e92cf5e3f40952bab8a0be412':
@@ -145,9 +123,9 @@ dependencies:
         commit: 'sha1-0e02a4880013762e92cf5e3f40952bab8a0be412'
         owner_id: 6759885
         repo_id: 1275649586
-    'hyperpolymath/k9-ecosystem@c3b9270670c837ae26a162416648ef194ad1341b':
+    'hyperpolymath/k9-ecosystem@410488f2bc3d8b2539ddf19834b6e1bea9b16ec2':
         ref: 'main'
-        commit: 'sha1-c3b9270670c837ae26a162416648ef194ad1341b'
+        commit: 'sha1-410488f2bc3d8b2539ddf19834b6e1bea9b16ec2'
         owner_id: 6759885
         repo_id: 1275650185
     'hyperpolymath/smtp-notify-action@e384daf6167a7a7567642d6a62060106244d2413':
