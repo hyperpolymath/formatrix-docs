@@ -4,7 +4,7 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/boj-build.yml':
-        - 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd'
+        - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
     '.github/workflows/casket-pages.yml':
         - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -27,6 +27,8 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'hyperpolymath/deed-ecosystem@be028e3c7893c4681b74ca253e4054b9766aad1f'
         - 'hyperpolymath/k9-ecosystem@4dddc3999d56caad60cc78d7dd8629d4dd824cae'
+    '.github/workflows/governance.yml':
+        - 'hyperpolymath/standards@092dedada188f56c5915f74a5fd40aac093742c3'
     '.github/workflows/hypatia-scan.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3'
@@ -35,6 +37,8 @@ workflows:
         - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
     '.github/workflows/instant-sync.yml':
         - 'peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d'
+    '.github/workflows/label-triage.yml': []
+    '.github/workflows/labels.yml': []
     '.github/workflows/mirror.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31'
@@ -45,7 +49,18 @@ workflows:
         - 'actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf'
     '.github/workflows/push-email-notify.yml':
         - 'hyperpolymath/smtp-notify-action@e384daf6167a7a7567642d6a62060106244d2413'
+    '.github/workflows/rust-ci.yml':
+        - 'hyperpolymath/standards@412a7031577112b31ee287cc6060179d638d6500'
+    '.github/workflows/scorecard.yml':
+        - 'hyperpolymath/standards@092dedada188f56c5915f74a5fd40aac093742c3'
+    '.github/workflows/secret-scanner.yml':
+        - 'metadatastician/standards@bd0df9ead7faf0cdfe0e13e7966d91e28d0101d4'
 dependencies:
+    'Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4':
+        ref: 'v2.9.1'
+        commit: 'sha1-c19371144df3bb44fab255c43d04cbc2ab54d1c4'
+        owner_id: 580492
+        repo_id: 298565987
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
         ref: 'v6.1.0'
         commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
@@ -56,9 +71,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd':
-        ref: 'v6.0.2'
-        commit: 'sha1-de0fac2e4500dabe0009e67214ff5f5447ce83dd'
+    'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0':
+        ref: 'v7.0.0'
+        commit: 'sha1-9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0'
         owner_id: 44036562
         repo_id: 197814629
     'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d':
@@ -93,11 +108,26 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
+    'codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f':
+        ref: 'v7.0.0'
+        commit: 'sha1-fb8b3582c8e4def4969c97caa2f19720cb33a72f'
+        owner_id: 8226205
+        repo_id: 200299178
+    'dtolnay/rust-toolchain@67ef31d5b988238dd797d409d6f9574278e20537':
+        ref: 'v1'
+        commit: 'sha1-67ef31d5b988238dd797d409d6f9574278e20537'
+        owner_id: 1940490
+        repo_id: 260749683
     'dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31':
         ref: 'v1'
         commit: 'sha1-d915a31d3cb64096b97269d1c7dd6373c82e7d31'
         owner_id: 1940490
         repo_id: 260749683
+    'editorconfig-checker/action-editorconfig-checker@840e866d93b8e032123c23bac69dece044d4d84c':
+        ref: 'v2.2.0'
+        commit: 'sha1-840e866d93b8e032123c23bac69dece044d4d84c'
+        owner_id: 26415196
+        repo_id: 297874902
     'erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124':
         ref: 'v1.24.1'
         commit: 'sha1-54075bcc5e249e4758d363f27d099f55d843f124'
@@ -106,6 +136,11 @@ dependencies:
     'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c':
         ref: 'v4.39.7'
         commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
+        owner_id: 9919
+        repo_id: 259445878
+    'github/codeql-action@cdf488f595d80d6e07e03d4674febd5ab45fa938':
+        ref: 'v4.37.9'
+        commit: 'sha1-cdf488f595d80d6e07e03d4674febd5ab45fa938'
         owner_id: 9919
         repo_id: 259445878
     'google/clusterfuzzlite@884713a6c30a92e5e8544c39945cd7cb630abcd1':
@@ -133,6 +168,41 @@ dependencies:
         commit: 'sha1-e384daf6167a7a7567642d6a62060106244d2413'
         owner_id: 6759885
         repo_id: 1352485172
+    'hyperpolymath/standards@092dedada188f56c5915f74a5fd40aac093742c3':
+        ref: '092dedada188f56c5915f74a5fd40aac093742c3'
+        commit: 'sha1-092dedada188f56c5915f74a5fd40aac093742c3'
+        owner_id: 297579217
+        repo_id: 1116521501
+        uses:
+            - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+            - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
+            - 'editorconfig-checker/action-editorconfig-checker@840e866d93b8e032123c23bac69dece044d4d84c'
+            - 'erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124'
+            - 'github/codeql-action@cdf488f595d80d6e07e03d4674febd5ab45fa938'
+            - 'ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc'
+    'hyperpolymath/standards@412a7031577112b31ee287cc6060179d638d6500':
+        ref: '412a7031577112b31ee287cc6060179d638d6500'
+        commit: 'sha1-412a7031577112b31ee287cc6060179d638d6500'
+        owner_id: 297579217
+        repo_id: 1116521501
+        uses:
+            - 'Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4'
+            - 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0'
+            - 'codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f'
+            - 'dtolnay/rust-toolchain@67ef31d5b988238dd797d409d6f9574278e20537'
+    'metadatastician/standards@bd0df9ead7faf0cdfe0e13e7966d91e28d0101d4':
+        ref: 'bd0df9ead7faf0cdfe0e13e7966d91e28d0101d4'
+        commit: 'sha1-bd0df9ead7faf0cdfe0e13e7966d91e28d0101d4'
+        owner_id: 297579217
+        repo_id: 1116521501
+        uses:
+            - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
+    'ossf/scorecard-action@2d1146689b8cda280b9bc96326124645441f03bc':
+        ref: 'v2.4.4'
+        commit: 'sha1-2d1146689b8cda280b9bc96326124645441f03bc'
+        owner_id: 67707773
+        repo_id: 421101922
     'peter-evans/repository-dispatch@3f40440ec41d4ddbb8d5547227de8c83cd0ca85d':
         ref: 'v4.0.2'
         commit: 'sha1-3f40440ec41d4ddbb8d5547227de8c83cd0ca85d'
